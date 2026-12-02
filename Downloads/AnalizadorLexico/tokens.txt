@@ -1,0 +1,27 @@
+LINEA   COLUMNA   TIPO                  LEXEMA
+------------------------------------------------------------
+1       1         PALABRA_RESERVADA     int
+1       5         IDENTIFICADOR         precio
+1       12        OPERADOR              =
+1       14        NUM_ENTERO            25
+1       16        DELIMITADOR           ;
+2       1         PALABRA_RESERVADA     float
+2       7         IDENTIFICADOR         impuesto
+2       16        OPERADOR              =
+2       18        ERROR_LEXICO          Caracter no reconocido: '$'
+2       19        NUM_DECIMAL           1.5
+2       22        DELIMITADOR           ;
+3       1         PALABRA_RESERVADA     if
+3       4         DELIMITADOR           (
+3       5         IDENTIFICADOR         precio
+3       12        ERROR_LEXICO          Caracter no reconocido: '@'
+3       14        NUM_ENTERO            25
+3       16        DELIMITADOR           )
+3       18        DELIMITADOR           {
+4       5         PALABRA_RESERVADA     printf
+4       11        DELIMITADOR           (
+4       12        CADENA                "Error de simbolo\n"
+4       32        DELIMITADOR           )
+4       33        DELIMITADOR           ;
+5       1         DELIMITADOR           }
+5       2         FIN_ARCHIVO           EOF
