@@ -1,0 +1,89 @@
+[Programa]
+  [Declaracion]
+    PALABRA_RESERVADA: int
+    IDENTIFICADOR: edad
+    DELIMITADOR: ;
+  [EntradaSalida]
+    PALABRA_RESERVADA: printf
+    DELIMITADOR: (
+    CADENA: "Ingresa tu edad: "
+    DELIMITADOR: )
+    DELIMITADOR: ;
+  [EntradaSalida]
+    PALABRA_RESERVADA: scanf
+    DELIMITADOR: (
+    CADENA: "%d"
+    DELIMITADOR: ,
+    DELIMITADOR: &
+    IDENTIFICADOR: edad
+    DELIMITADOR: )
+    DELIMITADOR: ;
+  [IfSentencia]
+    PALABRA_RESERVADA: if
+    DELIMITADOR: (
+    [ExprRel]
+      [Factor]
+        IDENTIFICADOR: edad
+      OPERADOR: <
+      [Factor]
+        NUM_ENTERO: 0
+    DELIMITADOR: )
+    [Bloque]
+      DELIMITADOR: {
+      [EntradaSalida]
+        PALABRA_RESERVADA: printf
+        DELIMITADOR: (
+        CADENA: "La edad no puede ser negativa.\n"
+        DELIMITADOR: )
+        DELIMITADOR: ;
+      DELIMITADOR: }
+    PALABRA_RESERVADA: else
+    [IfSentencia]
+      PALABRA_RESERVADA: if
+      DELIMITADOR: (
+      [ExprRel]
+        [Factor]
+          IDENTIFICADOR: edad
+        OPERADOR: <
+        [Factor]
+          NUM_ENTERO: 18
+      DELIMITADOR: )
+      [Bloque]
+        DELIMITADOR: {
+        [EntradaSalida]
+          PALABRA_RESERVADA: printf
+          DELIMITADOR: (
+          CADENA: "Eres menor de edad.\n"
+          DELIMITADOR: )
+          DELIMITADOR: ;
+        DELIMITADOR: }
+      PALABRA_RESERVADA: else
+      [IfSentencia]
+        PALABRA_RESERVADA: if
+        DELIMITADOR: (
+        [ExprRel]
+          [Factor]
+            IDENTIFICADOR: edad
+          OPERADOR: >=
+          [Factor]
+            NUM_ENTERO: 60
+        DELIMITADOR: )
+        [Bloque]
+          DELIMITADOR: {
+          [EntradaSalida]
+            PALABRA_RESERVADA: printf
+            DELIMITADOR: (
+            CADENA: "Eres adulto mayor.\n"
+            DELIMITADOR: )
+            DELIMITADOR: ;
+          DELIMITADOR: }
+        PALABRA_RESERVADA: else
+        [Bloque]
+          DELIMITADOR: {
+          [EntradaSalida]
+            PALABRA_RESERVADA: printf
+            DELIMITADOR: (
+            CADENA: "Eres mayor de edad.\n"
+            DELIMITADOR: )
+            DELIMITADOR: ;
+          DELIMITADOR: }
