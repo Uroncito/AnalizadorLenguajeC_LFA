@@ -1,0 +1,40 @@
+ANALIZADOR LÉXICO, SINTÁCTICO Y SEMÁNTICO PARA C
+====================================================================
+
+ESTRUCTURA DEL PROYECTO
+  AnalizadorLexico/       Fase 1: análisis léxico   (lexer.h, lexer.cpp)
+  AnalizadorSintactico/   Fase 2: análisis sintáctico (parser.h, parser.cpp)
+  AnalizadorSemantico/    Fase 3: análisis semántico  (semantico.h, semantico.cpp)
+                          main.cpp: ejecuta las tres fases en orden
+  AnalizadorSemantico/pruebas/   Archivos de prueba y sus salidas
+
+
+COMPILACIÓN
+  Desde la carpeta AnalizadorSemantico:
+
+  g++ -std=c++14 -o analizador main.cpp semantico.cpp ../AnalizadorSintactico/parser.cpp ../AnalizadorLexico/lexer.cpp
+
+
+EJECUCIÓN
+  ./analizador entrada.c
+
+  En Windows: analizador.exe entrada.c
+  Si no se indica un archivo, se analiza entrada.c por defecto.
+
+
+ARCHIVOS GENERADOS
+  tokens.txt           Tabla de tokens: tipo, lexema, línea y columna.
+  arbol.txt            Árbol de derivación sintáctica.
+  errores.txt          Errores léxicos, sintácticos y semánticos.
+  tabla_simbolos.txt   Tabla de símbolos.
+  interpretacion.txt   Interpretación simbólica de printf y scanf.
+
+  Si existen errores léxicos o sintácticos, el análisis semántico no se realiza.
+
+
+ARCHIVOS DE PRUEBA (carpeta pruebas/)
+  semantica_correcta.c   Programa correcto.
+  calificaciones.c       Programa correcto (cálculo de promedio).
+  semantica_errores.c    Programa con errores semánticos.
+
+  Las salidas de cada prueba se encuentran en pruebas/salidas_<nombre>/.

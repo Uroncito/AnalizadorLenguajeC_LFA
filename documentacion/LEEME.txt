@@ -1,0 +1,38 @@
+ANALIZADOR SEMANTICO
+
+¿Que hace?
+  Recorre el arbol que construye el AnalizadorSintactico y:
+  - Crea la tabla de simbolos (con ambitos: cada bloque { } y cada for abren uno nuevo)
+  - Comprueba que las variables esten declaradas (y no declaradas dos veces)
+  - Revisa compatibilidad de tipos en expresiones, asignaciones (=, +=, -=, *=, /=, ++, --)
+    y condiciones de if / while / for
+  - Valida printf y scanf: numero de especificadores vs. argumentos, tipo de cada uno, '&' en scanf
+  - Detecta errores semanticos y advertencias (float -> int, variable sin valor, variable sin usar)
+  - Interpreta printf y scanf de forma simbolica
+
+ARCHIVOS
+  semantico.h / semantico.cpp   Es el analizador semantico
+  main.cpp                      Ejecuta las 3 juntas (lexico -> sintactico -> semantico)
+  pruebas/                      Programas de prueba y lo que genera cada uno
+
+
+COMPILAR (desde la carpeta AnalizadorSemantico; requiere C++14 o superior)
+  g++ -std=c++14 -o analizador main.cpp semantico.cpp ../AnalizadorSintactico/parser.cpp ../AnalizadorLexico/lexer.cpp
+
+  En Windows sale analizador.exe con el mismo comando.
+
+USAR
+  ./analizador entrada.c        (Windows: analizador.exe entrada.c)
+
+  Genera: tokens.txt, arbol.txt, errores.txt, tabla_simbolos.txt, interpretacion.txt
+  Si hay errores lexicos o sintacticos, no se ejecuta la fase semantica.
+
+REGLAS DE TIPOS (decisiones de diseno, explicadas al inicio de semantico.cpp)
+  + - * /         int y float. Si hay un float, el resultado es float.
+  %               solo int.
+  < > <= >=       numeros -> bool.      == !=   numeros o mismo tipo -> bool.
+  && || !         solo bool.
+  Asignacion      mismo tipo; float = int se permite; int = float da ADVERTENCIA; lo demas es ERROR.
+  if/while/for    la condicion debe ser bool (int se acepta con ADVERTENCIA).
+  printf          %d -> int (o bool), %f -> float, %c -> char, %s -> cadena literal.
+  scanf           %d -> int, %f -> float, %c -> char; siempre con &variable; no se puede leer bool.

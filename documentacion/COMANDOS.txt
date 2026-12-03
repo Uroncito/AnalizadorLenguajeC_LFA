@@ -1,0 +1,65 @@
+==============================================================
+  GUÍA DE COMANDOS
+==============================================================
+
+
+--------------------------------------------------------------
+PROGRAMA COMPLETO (las 3 fases: léxico -> sintáctico -> semántico)
+--------------------------------------------------------------
+
+Correr con el archivo que quieras analizar:
+
+./analizador pruebas/semantica_correcta.c
+./analizador pruebas/semantica_errores.c
+./analizador pruebas/calificaciones.c
+./analizador ../AnalizadorLexico/entradaCorrecta.c
+./analizador ../AnalizadorLexico/entradaErronea.c
+
+Genera en la carpeta AnalizadorSemantico:
+  tokens.txt          -> tabla de tokens
+  arbol.txt           -> árbol de derivación (solo si no hay errores sintácticos)
+  errores.txt         -> errores léxicos, sintácticos y semánticos
+  tabla_simbolos.txt  -> tabla de símbolos
+  interpretacion.txt  -> interpretación simbólica de printf/scanf 
+
+Se sobrescriben cada vez que lo corres.
+
+
+--------------------------------------------------------------
+SOLO ANALIZADOR LÉXICO
+--------------------------------------------------------------
+
+g++ -std=c++14 -o lexico main.cpp lexer.cpp
+cp entradaCorrecta.c entrada.c
+./lexico
+
+Siempre analiza "entrada.c". Para probar otro archivo, cópialo encima:
+
+cp entradaErronea.c entrada.c
+./lexico
+
+Genera: tokens.txt
+
+
+--------------------------------------------------------------
+SOLO EL ANALIZADOR SINTÁCTICO
+--------------------------------------------------------------
+
+g++ -std=c++14 -o sintactico main.cpp parser.cpp ../AnalizadorLexico/lexer.cpp
+./sintactico
+
+Siempre analiza "entradaErronea.c"
+
+Genera: arbol.txt (solo si no hay errores)
+
+--------------------------------------------------------------
+ ¿QUÉ ARCHIVO ES CADA COSA?
+--------------------------------------------------------------
+
+semantico.h      -> declaraciones (tipos, tabla de símbolos, clase)
+semantico.cpp    -> toda la lógica del analizador semántico
+main.cpp         -> une las 3 fases y guarda los .txt
+LEEME.txt        -> instrucciones y reglas de tipos
+analizador       -> el programa compilado (se crea con g++, se puede borrar)
+pruebas/*.c      -> programas de prueba (datos de entrada, NO se compilan)
+pruebas/salidas_ -> resultados guardados de cada prueba
